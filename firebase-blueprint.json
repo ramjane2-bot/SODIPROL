@@ -1,0 +1,240 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Article géré dans l'entrepôt principal",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID du propriétaire" },
+        "name": { "type": "string", "description": "Nom du produit" },
+        "sku": { "type": "string", "description": "Référence SKU" },
+        "category": { "type": "string", "description": "Catégorie du produit" },
+        "unit": { "type": "string", "description": "Unité de vente (Carton, Pack, Unité...)" },
+        "purchasePrice": { "type": "number", "description": "Prix d'achat fournisseur" },
+        "salePrice": { "type": "number", "description": "Prix de vente" },
+        "stockQty": { "type": "integer", "description": "Quantité en stock entrepôt" },
+        "minStockAlert": { "type": "integer", "description": "Seuil d'alerte de stock bas" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Horodatage serveur (FieldValue.serverTimestamp())" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Horodatage serveur (FieldValue.serverTimestamp())" }
+      },
+      "required": ["userId", "name", "sku", "category", "unit", "purchasePrice", "salePrice", "stockQty", "minStockAlert", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Fournisseur de marchandises",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "city": { "type": "string" },
+        "notes": { "type": "string" },
+        "totalPurchased": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "city", "notes", "totalPurchased", "createdAt", "updatedAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Bon d'achat fournisseur avec entrée en stock",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reference": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "dateStr": { "type": "string" },
+        "items": { "type": "array", "description": "Lignes d'achat (max 30)" },
+        "totalAmount": { "type": "number" },
+        "amountPaid": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["PAYE", "PARTIEL", "CREDIT"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reference", "supplierId", "supplierName", "dateStr", "items", "totalAmount", "amountPaid", "paymentStatus", "notes", "createdAt", "updatedAt"]
+    },
+    "Seller": {
+      "title": "Seller",
+      "description": "Vendeur / livreur de tournée",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "vehicle": { "type": "string" },
+        "routeZone": { "type": "string" },
+        "totalSales": { "type": "number" },
+        "totalCollected": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "vehicle", "routeZone", "totalSales", "totalCollected", "createdAt", "updatedAt"]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Client et suivi de son crédit",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "zone": { "type": "string" },
+        "creditLimit": { "type": "number" },
+        "creditBalance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "zone", "creditLimit", "creditBalance", "createdAt", "updatedAt"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Vente réalisée par un vendeur",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reference": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "dateStr": { "type": "string" },
+        "items": { "type": "array", "description": "Lignes de vente (max 30)" },
+        "totalAmount": { "type": "number" },
+        "cashAmount": { "type": "number" },
+        "creditAmount": { "type": "number" },
+        "paymentType": { "type": "string", "enum": ["ESPECES", "CREDIT", "MIXTE"] },
+        "loadingSlipId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reference", "sellerId", "sellerName", "clientId", "clientName", "dateStr", "items", "totalAmount", "cashAmount", "creditAmount", "paymentType", "loadingSlipId", "createdAt", "updatedAt"]
+    },
+    "CreditPayment": {
+      "title": "CreditPayment",
+      "description": "Règlement ou ajout sur le compte crédit d'un client",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["REGLEMENT", "CREDIT_AJOUT"] },
+        "dateStr": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "clientId", "clientName", "sellerId", "sellerName", "amount", "type", "dateStr", "notes", "createdAt", "updatedAt"]
+    },
+    "LoadingSlip": {
+      "title": "LoadingSlip",
+      "description": "Bon de chargement journalier et clôture de retour après tournée",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reference": { "type": "string" },
+        "dateStr": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "vehicle": { "type": "string" },
+        "routeZone": { "type": "string" },
+        "status": { "type": "string", "enum": ["EN_COURS", "CLOTURE"] },
+        "items": { "type": "array", "description": "Articles chargés et retournés (max 30)" },
+        "totalLoadedValue": { "type": "number" },
+        "totalSoldValue": { "type": "number" },
+        "cashCollected": { "type": "number" },
+        "creditSalesTotal": { "type": "number" },
+        "varianceAmount": { "type": "number" },
+        "returnNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "closedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reference", "dateStr", "sellerId", "sellerName", "vehicle", "routeZone", "status", "items", "totalLoadedValue", "totalSoldValue", "cashCollected", "creditSalesTotal", "varianceAmount", "returnNotes", "createdAt", "updatedAt"]
+    },
+    "StockMovement": {
+      "title": "StockMovement",
+      "description": "Historique des mouvements de stock",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "type": { "type": "string", "enum": ["ACHAT", "CHARGEMENT", "RETOUR", "VENTE", "AJUSTEMENT", "LIVRAISON_GMS", "RECUP_FOURNISSEUR"] },
+        "qtyDelta": { "type": "integer" },
+        "reference": { "type": "string" },
+        "note": { "type": "string" },
+        "dateStr": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "productName", "type", "qtyDelta", "reference", "note", "dateStr", "createdAt"]
+    },
+    "SupermarketDelivery": {
+      "title": "SupermarketDelivery",
+      "description": "Livraison Grande Surface sans valeur débitée du stock, à récupérer en marchandise équivalente auprès du fournisseur",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reference": { "type": "string" },
+        "dateStr": { "type": "string" },
+        "storeName": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "status": { "type": "string", "enum": ["EN_ATTENTE", "PARTIEL", "RECUPERE"] },
+        "items": { "type": "array", "description": "Articles livrés sans valeur et quantités récupérées (max 30)" },
+        "deliveryNotes": { "type": "string" },
+        "recoveryNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "recoveredAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "reference", "dateStr", "storeName", "supplierId", "supplierName", "status", "items", "deliveryNotes", "recoveryNotes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Produits du stock de l'utilisateur"
+    },
+    "/users/{userId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Fournisseurs"
+    },
+    "/users/{userId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Bons d'achats fournisseurs"
+    },
+    "/users/{userId}/sellers/{sellerId}": {
+      "schema": { "$ref": "#/entities/Seller" },
+      "description": "Vendeurs et livreurs"
+    },
+    "/users/{userId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Clients et soldes de crédit"
+    },
+    "/users/{userId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Ventes réalisées par les vendeurs"
+    },
+    "/users/{userId}/creditPayments/{paymentId}": {
+      "schema": { "$ref": "#/entities/CreditPayment" },
+      "description": "Journal des crédits et règlements clients"
+    },
+    "/users/{userId}/loadingSlips/{slipId}": {
+      "schema": { "$ref": "#/entities/LoadingSlip" },
+      "description": "Bons de chargement journaliers et retours après tournée"
+    },
+    "/users/{userId}/stockMovements/{movementId}": {
+      "schema": { "$ref": "#/entities/StockMovement" },
+      "description": "Historique des entrées et sorties de stock"
+    },
+    "/users/{userId}/supermarketDeliveries/{deliveryId}": {
+      "schema": { "$ref": "#/entities/SupermarketDelivery" },
+      "description": "Livraisons Grandes Surfaces sans valeur avec récupération fournisseur en marchandise équivalente"
+    }
+  }
+}

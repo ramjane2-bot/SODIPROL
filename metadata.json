@@ -1,0 +1,6 @@
+{
+  "name": "DistriFlux",
+  "description": "Gestion de stock, achats fournisseurs, ventes vendeurs, crédit client, bon de chargement journalier et retour après tournée.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
